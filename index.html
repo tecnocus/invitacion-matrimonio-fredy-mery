@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Nuestra Boda - Fredy & Mery</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Alex+Brush&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Controls Top Bar -->
+  <div class="top-controls-bar">
+    <!-- Theme Toggle Switch (Claro / Dark) -->
+    <button id="themeToggleBtn" class="control-btn theme-btn" title="Cambiar tema Claro/Dark">
+      <i class="fas fa-moon theme-icon"></i>
+      <span class="theme-label">Modo Dark</span>
+    </button>
+    
+    <!-- Music Button -->
+    <button id="musicToggleBtn" class="control-btn music-btn active-pulse" title="Reproducir / Pausar música">
+      <i class="fas fa-music sound-icon"></i>
+      <span class="music-label">Música</span>
+    </button>
+  </div>
+
+  <!-- Local MP3 Audio Player -->
+  <audio id="weddingAudio" src="img/musica.mp3" autoplay loop preload="auto"></audio>
+
+  <!-- Ambient Falling Hearts & Heart Fireworks Canvas -->
+  <canvas id="heartsCanvas"></canvas>
+
+  <!-- Side Scroll-Growing Floral Vines & Blooming Roses Container -->
+  <div id="floralVinesContainer" class="floral-vines-container" aria-hidden="true">
+    <div class="vine-track vine-left" id="vineTrackLeft"></div>
+    <div class="vine-track vine-right" id="vineTrackRight"></div>
+  </div>
+
+  <!-- COVER SCREEN (PANTALLA DE ENTRADA CON FOTO HORIZONTAL DE PORTADA) -->
+  <section id="coverOverlay" class="cover-screen">
+    <div class="cover-photo-bg"></div>
+    <div class="cover-gradient-overlay"></div>
+    <div class="cover-content">
+      <div class="heart-cloud-badge">
+        <i class="fas fa-heart-pulse gold-glow-icon"></i>
+      </div>
+      <p class="hero-subtitle">¡Estás cordialmente invitado a nuestra boda!</p>
+      <h1 class="hero-names">Fredy <span class="amp">&</span> Mery</h1>
+      
+      <p class="hero-love-quote">
+        "El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección."
+      </p>
+
+      <div class="hero-divider">
+        <span class="diamond">✧</span>
+        <span class="line"></span>
+        <span class="diamond">✧</span>
+      </div>
+      <p class="hero-date">19 DE DICIEMBRE DE 2026</p>
+      <button class="hero-btn" id="openInvitationBtn">
+        <span>Abrir Invitación</span>
+        <i class="fas fa-envelope-open-text"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN SEAMLESS INVITATION LAYOUT -->
+  <main class="invitation-flow" id="mainFlow">
+    
+    <!-- HERO HEADER CON PORTADA Y DEGRADADO INFERIOR TRANSPARENTE -->
+    <section class="hero-banner-section">
+      <div class="hero-banner-img-wrapper">
+        <img src="img/portada.jpg" alt="Fredy y Mery" class="hero-banner-img">
+        <div class="hero-banner-fade"></div>
+      </div>
+      <div class="hero-banner-text">
+        <span class="gold-caption">Nuestra Unión Bendecida</span>
+        <h1 class="flow-names">Fredy <span class="amp-soft">&</span> Mery</h1>
+        <p class="flow-date-badge"><i class="far fa-calendar-check"></i> Sábado, 19 de Diciembre de 2026</p>
+      </div>
+    </section>
+
+    <!-- Intro Banner -->
+    <section class="flow-section header-flow" style="padding-top: 15px;">
+      <div class="flow-inner">
+        <p class="special-message-banner">
+          «Hoy iniciamos una nueva historia guiada por la fe, el respeto y la felicidad de compartir el resto de nuestros días juntos.»
+        </p>
+        <div class="rings-art">
+          <i class="fas fa-ring ring-l"></i>
+          <i class="fas fa-ring ring-r"></i>
+        </div>
+      </div>
+    </section>
+
+    <div class="flow-transition-line"></div>
+
+    <!-- Section 1: Parents -->
+    <section class="flow-section parents-flow">
+      <div class="flow-inner">
+        <h2 class="flow-title"><i class="fas fa-dove"></i> Con la bendición de nuestros Padres</h2>
+        <p class="flow-lead">Quienes guiaron nuestros primeros pasos y nos enseñaron el verdadero significado del amor.</p>
+
+        <div class="parents-columns">
+          <div class="parent-side">
+            <span class="side-title">Padres del Novio</span>
+            <div class="person-item">
+              <i class="fas fa-dove item-icon-gold"></i>
+              <span>Vicente Espinoza Lacuta</span>
+            </div>
+            <div class="person-item">
+              <i class="fas fa-heart item-icon-rose"></i>
+              <span>Guillermina Imata Lacuaña</span>
+            </div>
+          </div>
+
+          <div class="vertical-flow-separator"></div>
+
+          <div class="parent-side">
+            <span class="side-title">Padres de la Novia</span>
+            <div class="person-item">
+              <i class="fas fa-heart item-icon-rose"></i>
+              <span>Nicolas Sencia Soto</span>
+            </div>
+            <div class="person-item">
+              <i class="fas fa-heart item-icon-rose"></i>
+              <span>Juana Poccorimay Huaman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOTO RETRATO #1 INTEGRADA CON MARCO ROYAL (DUO PLAZA) -->
+    <section class="flow-section photo-showcase-section">
+      <div class="flow-inner">
+        <div class="royal-photo-frame">
+          <div class="frame-outer-ring"></div>
+          <div class="frame-corner top-left">✧</div>
+          <div class="frame-corner top-right">✧</div>
+          <div class="frame-corner bottom-left">✧</div>
+          <div class="frame-corner bottom-right">✧</div>
+          <div class="photo-inner-border">
+            <img src="img/duo_plaza.jpg" alt="Fredy y Mery en Cusco" class="portrait-photo">
+            <div class="photo-soft-vignette"></div>
+          </div>
+          <div class="photo-caption-tag">
+            <i class="fas fa-heart"></i> Juntos por siempre <i class="fas fa-heart"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heart Cloud Interlude Quote -->
+    <section class="flow-section message-interlude-flow">
+      <div class="flow-inner">
+        <div class="love-card-message">
+          <i class="fas fa-quote-left quote-icon"></i>
+          <p class="interlude-text">
+            Nuestra alegría no estaría completa sin las personas que han formado parte de nuestras vidas. 
+            Queremos que seas testigo de este momento inolvidable donde unimos nuestras vidas para siempre.
+          </p>
+          <i class="fas fa-quote-right quote-icon"></i>
+        </div>
+      </div>
+    </section>
+
+    <div class="flow-transition-glow"></div>
+
+    <!-- Section 2: Ceremonies -->
+    <section class="flow-section ceremonies-flow">
+      <div class="flow-inner">
+        <h2 class="flow-title"><i class="fas fa-church"></i> Ceremonias de Matrimonio</h2>
+        <p class="flow-lead">Te esperamos para compartir cada instante de este día tan especial.</p>
+        
+        <div class="ceremonies-timeline">
+          <!-- Religious -->
+          <div class="ceremony-node">
+            <div class="node-icon">
+              <i class="fas fa-place-of-worship"></i>
+            </div>
+            <div class="node-details">
+              <span class="time-badge"><i class="far fa-clock"></i> 7:30 AM</span>
+              <h3>Ceremonia Religiosa</h3>
+              <p class="venue">Iglesia Santa Ana de Espinar</p>
+              <p class="address"><i class="fas fa-location-dot"></i>Espinar - Cusco</p>
+              <a href="https://maps.google.com/?q=Iglesia+Santa+Ana+Yauri" target="_blank" class="glow-map-link">
+                <i class="fas fa-map-location-dot"></i> Abrir en Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="timeline-connector"></div>
+
+          <!-- Civil -->
+          <div class="ceremony-node">
+            <div class="node-icon">
+              <i class="fas fa-file-signature"></i>
+            </div>
+            <div class="node-details">
+              <span class="time-badge"><i class="far fa-clock"></i> 9:00 AM</span>
+              <h3>Ceremonia Civil</h3>
+              <p class="venue">Salon de Eventos: La Central</p>
+              <p class="address"><i class="fas fa-location-dot"></i> Calle Arequipa 619, Antapampa</p>
+              <a href="https://maps.app.goo.gl/15yL2MBoZ781n3QC6" target="_blank" class="glow-map-link">
+                <i class="fas fa-map-location-dot"></i> Abrir en Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIDEO ROMÁNTICO INTEGRADO CON MARCO ROYAL (REPRODUCCIÓN MANUAL PARA AHORRAR ANCHO DE BANDA) -->
+    <section class="flow-section video-showcase-section" id="weddingVideoSection">
+      <div class="flow-inner">
+        <span class="gold-caption">Nuestra Historia en Movimiento</span>
+        <div class="royal-video-frame">
+          <div class="frame-outer-ring"></div>
+          <div class="frame-corner top-left">✧</div>
+          <div class="frame-corner top-right">✧</div>
+          <div class="frame-corner bottom-left">✧</div>
+          <div class="frame-corner bottom-right">✧</div>
+          <div class="video-inner-border">
+            <video id="weddingStoryVideo" class="wedding-story-video" src="img/matrimonio.mp4" loop playsinline preload="none" poster="img/duo_qory.jpg"></video>
+            <div class="photo-soft-vignette"></div>
+            <button type="button" id="videoCenterPlayBtn" class="video-center-play-btn" aria-label="Reproducir video" title="Reproducir video">
+              <span class="play-circle-icon"><i class="fas fa-play"></i></span>
+              <span class="play-circle-label">Ver Video</span>
+            </button>
+            <div class="video-controls-overlay">
+              <button type="button" id="videoPlayToggle" class="video-control-badge" title="Reproducir / Pausar video">
+                <i class="fas fa-play"></i>
+              </button>
+              <button type="button" id="videoSoundToggle" class="video-control-badge" title="Activar / Silenciar sonido del video">
+                <i class="fas fa-volume-high"></i>
+              </button>
+              <button type="button" id="videoFullscreenBtn" class="video-control-badge" title="Ver video en pantalla completa">
+                <i class="fas fa-expand"></i>
+              </button>
+            </div>
+          </div>
+          <div class="photo-caption-tag">
+            <i class="fas fa-ring"></i> Nuestro Gran Día <i class="fas fa-ring"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Godparents -->
+    <section class="flow-section godparents-flow">
+      <div class="flow-inner">
+        <h2 class="flow-title"><i class="fas fa-hands-holding-heart"></i> Con la bendición de nuestros Padrinos</h2>
+        <p class="flow-lead">Testigos de nuestro amor y pilares de nuestra nueva familia.</p>
+        
+        <div class="godparents-row">
+          <div class="godparent-item">
+            <i class="fas fa-award gp-icon"></i>
+            <h4>Vidal Justo Apaza Cruz</h4>
+            <span class="gp-tag">Padrino de Honor</span>
+          </div>
+          <div class="godparent-item">
+            <i class="fas fa-award gp-icon"></i>
+            <h4>Maria Pilar Condori Cutipa</h4>
+            <span class="gp-tag">Madrina de Honor</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flow-transition-glow"></div>
+
+    <!-- GALERIA ROMÁNTICA / COLLAGE DE MOMENTOS (collage1 - collage8) -->
+    <section class="flow-section gallery-flow" id="gallerySection">
+      <div class="flow-inner-gallery">
+        <span class="gold-caption">Nuestros Recuerdos</span>
+        <h2 class="flow-title"><i class="fas fa-camera-retro"></i> Galería de Nuestro Amor</h2>
+        <p class="flow-lead">Cada fotografía guarda una sonrisa, un abrazo y el camino que nos trajo hasta aquí. Toca cualquier foto para verla en grande.</p>
+
+        <div class="masonry-collage-grid">
+          <figure class="collage-card item-1" data-index="0" data-caption="Momentos que se quedan en el alma">
+            <img src="img/collage1.jpg" data-base="img/collage1" alt="Recuerdo 1 - Fredy y Mery" loading="lazy">
+            <figcaption class="collage-overlay">
+              <span class="collage-badge"><i class="fas fa-heart"></i></span>
+              <span class="collage-text">Momentos que se quedan en el alma</span>
+            </figcaption>
+          </figure>
+
+          <figure class="collage-card item-2" data-index="1" data-caption="Amor eterno">
+            <img src="img/collage2.jpg" data-base="img/collage2" alt="Recuerdo 2 - Fredy y Mery" loading="lazy" style="object-position: center 68%;">
+            <figcaption class="collage-overlay">
+              <span class="collage-badge"><i class="fas fa-heart"></i></span>
+              <span class="collage-text">Amor eterno</span>
+            </figcaption>
+          </figure>
+
+          <figure class="collage-card item-3" data-index="2" data-caption="Nuestro amor, nuestra fuerza">
+            <img src="img/collage3.jpg" data-base="img/collage3" alt="Recuerdo 3 - Fredy y Mery" loading="lazy">
+            <figcaption class="collage-overlay">
+              <span class="collage-badge"><i class="fas fa-heart"></i></span>
+              <span class="collage-text">Nuestro amor, nuestra fuerza</span>
+            </figcaption>
+          </figure>
+
+          <figure class="collage-card item-4" data-index="3" data-caption="Complicidad en cada mirada">
+            <img src="img/collage6.jpg" data-base="img/collage6" alt="Recuerdo 4 - Fredy y Mery" loading="lazy">
+            <figcaption class="collage-overlay">
+              <span class="collage-badge"><i class="fas fa-heart"></i></span>
+              <span class="collage-text">Complicidad en cada mirada</span>
+            </figcaption>
+          </figure>
+
+          <figure class="collage-card item-5" data-index="4" data-caption="Caminando de la mano">
+            <img src="img/collage5.jpg" data-base="img/collage5" alt="Recuerdo 5 - Fredy y Mery" loading="lazy">
+            <figcaption class="collage-overlay">
+              <span class="collage-badge"><i class="fas fa-heart"></i></span>
+              <span class="collage-text">Caminando de la mano</span>
+            </figcaption>
+          </figure>
+
+          <figure class="collage-card item-6" data-index="5" data-caption="Listos para decir ¡Sí, acepto!">
+            <img src="img/collage4.jpg" data-base="img/collage4" alt="Recuerdo 6 - Fredy y Mery" loading="lazy">
+            <figcaption class="collage-overlay">
+              <span class="collage-badge"><i class="fas fa-heart"></i></span>
+              <span class="collage-text">Listos para decir ¡Sí, acepto!</span>
+            </figcaption>
+          </figure>
+
+          <figure class="collage-card item-7" data-index="6" data-caption="Nuestro lugar favorito es juntos">
+            <img src="img/collage7.jpg" data-base="img/collage7" alt="Recuerdo 7 - Fredy y Mery" loading="lazy">
+            <figcaption class="collage-overlay">
+              <span class="collage-badge"><i class="fas fa-heart"></i></span>
+              <span class="collage-text">Nuestro lugar favorito es juntos</span>
+            </figcaption>
+          </figure>
+
+          <figure class="collage-card item-8" data-index="7" data-caption="Amor del bueno">
+            <img src="img/collage8.jpg" data-base="img/collage8" alt="Recuerdo 8 - Fredy y Mery" loading="lazy">
+            <figcaption class="collage-overlay">
+              <span class="collage-badge"><i class="fas fa-heart"></i></span>
+              <span class="collage-text">Amor del bueno</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="flow-transition-glow"></div>
+
+    <!-- Section 4: Reception Highlight Banner -->
+    <section class="flow-section reception-flow">
+      <div class="flow-inner-full">
+        <div class="reception-backdrop"></div>
+        <div class="reception-content">
+          <i class="fas fa-glass-cheers party-icon"></i>
+          <h2 class="reception-title">Gran Recepción de Honor</h2>
+          <p class="reception-place">Salon de Eventos: La Central</p>
+          <p class="reception-address"><i class="fas fa-map-pin"></i> Calle Arequipa 619, Antapampa</p>
+          <p class="reception-words">
+            Acompáñanos a brindar por nuestro amor y a disfrutar de una fiesta inolvidable llena de tradición, música y los más hermosos recuerdos. ¡Tu presencia es nuestro mejor regalo!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="flow-transition-glow"></div>
+
+    <!-- Section 5: Countdown -->
+    <section class="flow-section countdown-flow">
+      <div class="flow-inner">
+        <h2 class="flow-title"><i class="fas fa-hourglass-start"></i> Cuenta Regresiva para el Gran Día</h2>
+        <p class="flow-lead">Contando los días para decir: ¡Sí, acepto!</p>
+
+        <div class="countdown-minimal" id="countdownTimer">
+          <div class="cd-unit"><span id="days">00</span><label>Días</label></div>
+          <span class="cd-dots">:</span>
+          <div class="cd-unit"><span id="hours">00</span><label>Horas</label></div>
+          <span class="cd-dots">:</span>
+          <div class="cd-unit"><span id="minutes">00</span><label>Minutos</label></div>
+          <span class="cd-dots">:</span>
+          <div class="cd-unit"><span id="seconds">00</span><label>Segundos</label></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONFIRMATION / RSVP -->
+    <section class="flow-section rsvp-flow" id="rsvpSection">
+      <div class="flow-inner">
+        <h2 class="flow-title"><i class="fas fa-envelope-open"></i> Confirmar Asistencia</h2>
+        <p class="flow-lead">Por favor confirme su valiosa presencia para esperarlo con mucho cariño.</p>
+        
+        <div class="rsvp-card">
+          <form id="rsvpForm" class="rsvp-form">
+            <div class="form-group">
+              <label for="guestName"><i class="fas fa-user"></i> Nombre completo</label>
+              <input type="text" id="guestName" placeholder="Escriba su nombre y apellido" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="attendanceStatus"><i class="fas fa-check-circle"></i> Asistencia</label>
+              <select id="attendanceStatus" required>
+                <option value="Sí, asistiré con alegría">¡Sí, asistiré con mucho gusto!</option>
+                <option value="Lamentablemente no podré asistir">Lamentablemente no podré asistir</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="numPasses"><i class="fas fa-users"></i> Número de pases</label>
+              <select id="numPasses">
+                <option value="1 pase">1 Pase (Personal)</option>
+                <option value="2 pases">2 Pases (Pareja)</option>
+                <option value="3 pases">3 Pases (Familia)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="rsvp-submit-btn">
+              <i class="fab fa-whatsapp"></i> Confirmar asistencia por WhatsApp
+            </button>
+          </form>
+
+          <div id="rsvpSuccessMsg" class="rsvp-success-msg" style="display:none;">
+            <i class="fas fa-heart-circle-check"></i>
+            <p>¡Gracias por confirmar! Tu mensaje ha sido enviado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Flow -->
+    <footer class="flow-footer">
+      <p class="quote">"El amor no se mira con los ojos, se siente con el corazón."</p>
+      <h3 class="footer-couple">Fredy & Mery</h3>
+      <p class="footer-subtext">Cusco - Espinar 2026</p>
+    </footer>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL PARA VER FOTOS DE LA GALERÍA EN PANTALLA COMPLETA -->
+  <div id="galleryLightbox" class="lightbox-modal" aria-hidden="true">
+    <button id="lightboxClose" class="lightbox-close" aria-label="Cerrar galería">
+      <i class="fas fa-times"></i>
+    </button>
+    <button id="lightboxPrev" class="lightbox-nav prev" aria-label="Foto anterior">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Foto ampliada">
+      <div class="lightbox-footer">
+        <p id="lightboxCaption"></p>
+        <span id="lightboxCounter"></span>
+      </div>
+    </div>
+    <button id="lightboxNext" class="lightbox-nav next" aria-label="Siguiente foto">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
